@@ -8,7 +8,7 @@
 
 進捗報告は具体例や結果から始めます。模式図はラベルを隠して対象の対応や変化が見えるかを確認し、独立した条件の照合には表を使います。手法名と専門語は原著・実装に合わせ、自然な英語表記を残します。
 
-配布元：[H1S4G10rc4/shinomoto_slide](https://github.com/H1S4G10rc4/shinomoto_slide)
+配布元：[H1S4G10rc4/skill-shinomoto_slide](https://github.com/H1S4G10rc4/skill-shinomoto_slide)
 
 篠本滋氏の講義から抽出した構成と推敲の技法に、依頼者の指定した章立て、参考PDFのレイアウト、`scientific-figure-design` の作図方針を組み合わせています。
 
@@ -50,7 +50,7 @@
 Gitを使う場合は任意の作業フォルダで次を実行します。
 
 ```sh
-git clone https://github.com/H1S4G10rc4/shinomoto_slide.git scientific-presentation-techniques
+git clone https://github.com/H1S4G10rc4/skill-shinomoto_slide.git scientific-presentation-techniques
 ```
 
 GitHubの「Code → Download ZIP」を使う場合は、展開したフォルダを `scientific-presentation-techniques` に改名してください。配布用ZIPに同名のフォルダが含まれている場合は、そのまま使えます。
