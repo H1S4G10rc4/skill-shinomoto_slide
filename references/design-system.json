@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.10.0",
   "unit": "pt",
   "page": {
     "width": 720,
@@ -122,7 +122,8 @@
   "constraints": [
     "Keep titles centered on the full page",
     "Preserve the aspect ratio and meaning of source figures",
-    "Use editable shapes and text for original diagrams",
+    "Use TikZ for new technical flows and timing diagrams by default. Keep the TeX sources and place only the rendered figure on the slide.",
+    "Use editable shapes and text for other original diagrams or when individual slide objects are requested.",
     "Do not recolor scientific data merely to fit the text palette",
     "Review at the final display size",
     "Use one font size per semantic role across slides",

@@ -2,7 +2,7 @@
 
 研究紹介や学会発表を章立てし、引用図・概念図・フローチャートを中心に説明するCodex向けスキルです。スライドの制作では全ページにスピーカーノートを付けます。Google Slidesへの実装手順も含みます。
 
-バージョン：1.9.0
+バージョン：1.10.0
 
 このスキルは、聴衆がスライドを順に見て操作と目的を追えるか、各式が何を表すかを画面から読み取れるか、見出しを含む各文に主語があるかを必ず点検します。
 
@@ -27,6 +27,7 @@
 - 見出しには原則として句読点を一切使わない
 - 全スライドに各パネルの条件 軸 観察 解釈 留保を省略しない発表原稿を付ける
 - 結果の直前に必要な手法と数理を説明し 代表的方法との違いを推定対象と仮定から示す
+- 処理の流れや実験の時間図は原則TikZで組版し 図の編集用にTeXソースを残す
 - 数式はTeXで組版し 原式 記号 画像の可読性を確認する
 - ノートは発表全体の問いと結果をつなぐ話し言葉だけにし 英語発表では英語原稿の後に対応する日本語原稿を置く
 - 一枚のメッセージを絞るために スライド枚数 行数 ノートの分量が増えることを厭わない
@@ -97,7 +98,7 @@ $scientific-presentation-techniques でこの発表をレビューして
 問題がある箇所に具体的な修正案を示して
 ```
 
-スキル自体は指示と参考資料で構成され、追加の実行ライブラリや元動画のダウンロードを必要としません。PDFの読取りやスライド制作には利用環境側の対応ツールが必要です。`scientific-figure-design` がある場合は併用し、ない場合も同梱の作図方針で進められます。
+新規のテクニカルフローはGoogle SlidesでもTikZで作成し、図だけを配置します。組版にはTectonicまたはTikZとstandaloneを含むLaTeX環境を使います。図の各要素をスライド上で編集したい場合は、その旨を指定してください。PDFの読取りやスライド制作には利用環境側の対応ツールが必要です。`scientific-figure-design` がある場合は併用し、ない場合も同梱の作図方針で進められます。
 
 Google Slidesでの制作には、作成・編集・ノート読取りに対応する接続ツール、または許可されたログイン済みブラウザが必要です。指定されたアカウントと保存先を確認し、既存資料の編集では指定URLを保ちます。変換後の図・配置・全ノートを読み戻す手順も含みます。このスキルに認証情報やGoogleとの接続機能そのものは含まれません。
 
@@ -135,6 +136,8 @@ Google Slidesでの制作には、作成・編集・ノート読取りに対応�
 | [references/slide-design.md](references/slide-design.md) | レイアウトと配色の使い分け |
 | [references/design-system.json](references/design-system.json) | 座標と書式の初期値 |
 | [references/conceptual-diagrams.md](references/conceptual-diagrams.md) | 6報の論文図の読み解きと概念図の設計 |
+| [references/technical-flow.md](references/technical-flow.md) | 工程図・時間図の設計と組版 |
+| [assets/technical-flow.tex](assets/technical-flow.tex) | 投影用と論文用のTikZスタイル |
 | [references/figure-workflow.md](references/figure-workflow.md) | 引用図の編集と新規作図の方針 |
 | [references/google-slides.md](references/google-slides.md) | Google Slidesへの実装とノートの確認 |
 | [LICENSE](LICENSE) | MITライセンス全文 |
