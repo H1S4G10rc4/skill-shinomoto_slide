@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\input{technical-flow.tex}
+\begin{document}
+% Illustrative schedule. One horizontal unit is one millisecond.
+\begin{tikzpicture}[flow/slide,x=.035\FlowUnit,y=\FlowUnit]
+  \foreach \x in {0,200,400,800} \draw[flow/guide] (\x,-.4) -- (\x,7.35);
+  \foreach \a/\b/\y/\label/\shade in {0/200/6/Cue/FlowBlue,
+      400/800/3/Target/FlowMint} {
+    \node[left] at (0,\y-.45) {\label};
+    \fill[\shade] (\a,\y-1) rectangle (\b,\y+.2);
+    \draw[flow/ink,FlowInk] (0,\y-1) -- (\a,\y-1) -- (\a,\y+.2) --
+      (\b,\y+.2) -- (\b,\y-1) -- (850,\y-1);
+  }
+  \draw[flow/span] (200,6.9) -- node[flow/note,above] {200 ms gap} (400,6.9);
+  \draw[flow/data] (0,0) -- (865,0);
+  \foreach \x in {0,200,400,600,800}
+    \draw[flow/hair] (\x,0) -- (\x,-.28) node[below,flow/note] {\x};
+  \node[below] at (425,-1.45) {Time from cue onset (ms)};
+\end{tikzpicture}
+\end{document}

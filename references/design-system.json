@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "unit": "pt",
   "page": {
     "width": 720,
@@ -150,11 +150,11 @@
   "layout_archetypes": {
     "cover": "Centered presentation type above the paper title; bibliographic text below toward the right",
     "contents": "Centered Contents title without a duplicate section label; left-aligned numbered sections with an indented explanation below each",
-    "comparison": "Aligned subheadings and panels with matched top and bottom edges; optional thin vertical divider; short takeaway below",
-    "wide_figure": "Large wide panel close below the header; nearby reading guide and compact bottom takeaway",
+    "comparison": "Matched edges and scales for one comparison. Add a thin divider when the reading order is unclear.",
+    "wide_figure": "One large figure with local labels. Omit a takeaway already evident in the figure.",
     "appendix_divider": "Centered Appendix title on white; page number bottom right",
     "appendix_content": "Same type scale as the main talk; upper-left Appendix for explanations or figure/panel identifier for reproduced evidence; link to related main slide",
-    "summary": "Mandatory full-sentence bullets with subject, predicate and necessary qualifications; 16 pt body text; allow multiline items or additional slides",
+    "summary": "Short sentence bullets answering one question with essential qualifications. Move detailed reasoning to notes.",
     "sentence_bullets": "Use native editable bullets for scope, limitations and interpretations when an image adds no understanding; align wrapped lines and preserve spacing"
   },
   "paper_review": {
@@ -177,5 +177,18 @@
   "auxiliary_annotation_font_size_range": [
     11,
     12
-  ]
+  ],
+  "content": {
+    "independent_topics_per_slide": 1,
+    "heading": {
+      "ja": "Short noun phrase",
+      "en": "Short noun phrase in sentence case",
+      "preserve_verbatim_sources": true
+    },
+    "body": "Omit redundant prose. Keep essential labels, conditions, units and qualifications. Put spoken explanations in notes.",
+    "comparison": "Keep two panels together only for one joint judgment. Align matched axes and label each side.",
+    "annotation": "Attach each note to its referent. Use a leader for a displaced label and a thin divider for ambiguous boundaries.",
+    "flow": "Use only when connections, branching or iteration matter.",
+    "forest_plot": "Comparable effect estimates with defined uncertainty intervals on a common scale."
+  }
 }

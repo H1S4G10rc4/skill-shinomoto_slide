@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\input{technical-flow.tex}
+\begin{document}
+\begin{tikzpicture}[flow/slide,node distance=1.55\FlowUnit]
+  \node[flow/terminal] (start) {Start};
+  \node[flow/process,right=of start] (fit) {Calibrate\\gaze tracker};
+  \node[flow/decision,right=of fit] (test) {Error\\$\leq\varepsilon$?};
+  \node[flow/io,right=2.35\FlowUnit of test] (save) {Save map};
+  \node[flow/terminal,right=of save] (end) {Ready};
+  \node[flow/process,below=1.8\FlowUnit of test] (adjust) {Adjust camera};
+  \draw[flow/data] (start) -- (fit);
+  \draw[flow/data] (fit) -- (test);
+  \draw[flow/data] (test) -- node[flow/branch,above] {Yes} (save);
+  \draw[flow/data] (save) -- (end);
+  \draw[flow/data] (test) -- node[flow/branch,right] {No} (adjust);
+  \draw[flow/data] (adjust.west) -| node[flow/branch,pos=.75,left] {Retry} (fit.south);
+\end{tikzpicture}
+\end{document}

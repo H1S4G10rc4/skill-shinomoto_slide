@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\input{technical-flow.tex}
+\begin{document}
+\begin{tikzpicture}[flow/slide]
+  \node[flow/operator,minimum size=1.8\FlowUnit] (sum) {$\Sigma$};
+  \node[left=2.45\FlowUnit of sum] (target) {Target};
+  \node[flow/process,right=3.7\FlowUnit of sum] (ctrl) {Controller};
+  \node[flow/process,right=3.6\FlowUnit of ctrl] (motor) {Motor};
+  \node[flow/junction,right=1.8\FlowUnit of motor] (tap) {};
+  \node[right=2.1\FlowUnit of tap] (out) {Position};
+  \node[flow/process,below=2.7\FlowUnit of ctrl] (sensor) {Sensor};
+  \draw[flow/data] (target) -- node[above] {$r$} node[pos=.65,below,inner sep=1bp] {$+$} (sum);
+  \draw[flow/data] (sum) -- node[above] {$e$} (ctrl);
+  \draw[flow/data] (ctrl) -- node[above] {$u$} (motor);
+  \draw[flow/data] (motor) -- node[pos=.73,above] {$y$} (out);
+  \draw[flow/control] (tap.center) |- (sensor.east);
+  \draw[flow/control] (sensor.west) -| node[pos=.25,above] {$\hat y$}
+    node[pos=.86,left,inner sep=1bp] {$-$} (sum.south);
+\end{tikzpicture}
+\end{document}

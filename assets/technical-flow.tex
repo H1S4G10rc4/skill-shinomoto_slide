@@ -1,29 +1,44 @@
-% Load after TikZ. Choose flow/slide or flow/paper on the tikzpicture.
-% Coordinates are PDF points (bp). Change layout and content at final size.
-\usetikzlibrary{arrows.meta,calc,positioning}
+% Load after TikZ. Existing flow/step, flow/data and \FlowHeading remain available.
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,shapes.misc}
+\definecolor{FlowInk}{HTML}{20364B}
+\definecolor{FlowBlue}{HTML}{DBEBF9}
+\definecolor{FlowMint}{HTML}{D9F1EB}
+\definecolor{FlowGold}{HTML}{FFE9B5}
+\definecolor{FlowRust}{HTML}{97421F}
+\newdimen\FlowUnit
 \tikzset{
   flow/slide/.style={
     x=1bp,y=1bp,font=\sffamily\fontsize{16bp}{19bp}\selectfont,
     flow/note/.style={font=\sffamily\fontsize{12bp}{15bp}\selectfont},
-    flow/ink/.style={line width=.95bp},
-    flow/hair/.style={line width=.65bp},
+    flow/ink/.style={line width=1.1bp},flow/hair/.style={line width=.85bp},
     flow/dash/.style={dash pattern=on 4bp off 2.6bp},
-    flow/tip/.style={>={Stealth[length=6bp,width=5bp]}}},
+    flow/tip/.style={>={Stealth[length=7bp,width=5.4bp]}},
+    /utils/exec={\FlowUnit=16bp\relax}},
   flow/paper/.style={
     x=1bp,y=1bp,font=\sffamily\fontsize{7bp}{8.5bp}\selectfont,
     flow/note/.style={font=\sffamily\fontsize{6bp}{7.5bp}\selectfont},
-    flow/ink/.style={line width=.48bp},
-    flow/hair/.style={line width=.32bp},
+    flow/ink/.style={line width=.55bp},flow/hair/.style={line width=.42bp},
     flow/dash/.style={dash pattern=on 2.1bp off 1.45bp},
-    flow/tip/.style={>={Stealth[length=3.6bp,width=3bp]}}},
-  flow/step/.style={draw=black!70,flow/hair,align=center,inner sep=.4em},
-  flow/operator/.style={circle,draw,flow/ink,inner sep=.15em},
-  flow/data/.style={flow/ink,flow/tip,->},
-  flow/control/.style={flow/data,flow/dash},
+    flow/tip/.style={>={Stealth[length=3.8bp,width=3bp]}},
+    /utils/exec={\FlowUnit=7bp\relax}},
+  flow/base/.style={draw=FlowInk,text=black,flow/ink,align=center,
+    inner xsep=.65\FlowUnit,inner ysep=.38\FlowUnit,minimum height=2.3\FlowUnit},
+  flow/process/.style={flow/base,rectangle,fill=FlowBlue},
+  flow/step/.style={flow/process},
+  flow/terminal/.style={flow/base,rounded rectangle,fill=FlowMint,inner xsep=.38\FlowUnit},
+  flow/decision/.style={flow/base,diamond,aspect=1.85,fill=FlowGold,
+    inner xsep=.22\FlowUnit,inner ysep=.15\FlowUnit},
+  flow/io/.style={flow/base,trapezium,trapezium left angle=72,
+    trapezium right angle=108,trapezium stretches=true,fill=FlowMint},
+  flow/operator/.style={circle,draw=FlowInk,flow/ink,fill=white,inner sep=.16\FlowUnit},
+  flow/junction/.style={circle,fill=FlowInk,inner sep=0pt,minimum size=.36\FlowUnit},
+  flow/data/.style={draw=FlowInk,flow/ink,flow/tip,->},
+  flow/control/.style={flow/data,flow/dash,draw=FlowRust},
+  flow/branch/.style={flow/note,text=black,inner sep=.18\FlowUnit},
   flow/guide/.style={flow/hair,draw=black!55,flow/dash},
-  flow/span/.style={flow/hair,flow/tip,<->}
+  flow/span/.style={flow/ink,flow/tip,<->}
 }
-% Left and right limits, rule height, heading. Use the same height per stage.
+% Optional group labels for legacy documents. A single path needs no heading rail.
 \newcommand{\FlowHeading}[4]{%
   \draw[flow/ink] (#1,#3) -- (#2,#3);
   \node[anchor=south west,inner xsep=0pt,inner ysep=.35em]
